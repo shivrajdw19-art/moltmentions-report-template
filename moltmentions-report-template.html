@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="moltmentions-template" content="11">
+<meta name="moltmentions-template" content="12">
 <title>BRAND AI Visibility Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +143,7 @@ details>summary{cursor:pointer;padding:6px 0}
 .sl li{display:flex;gap:10px;align-items:flex-start;padding:6px 8px}.sl a{display:block;font-size:12.5px;font-weight:500;line-height:1.35}.sl small{display:block;font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .kvs{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}.kvs span{display:inline-flex;gap:8px;align-items:baseline}.kvs i{font:normal 12px var(--mono);color:var(--muted)}.kvs b{font:500 22px var(--serif);color:var(--ink)}.kvs small{font:12px var(--mono);color:var(--muted)}
 .vis{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}.vis b{color:var(--ink);font-weight:600}.vis small{font:12px var(--mono);color:var(--muted)}
-.stk{display:inline-flex;align-items:center}.stk .logo{margin:0 -4px 0 0}.stk small{margin-left:8px;font:11px var(--mono);color:var(--muted)}
+.stk{display:inline-flex;align-items:center}.stk .logo{margin:0 3px 0 0}.stk small{margin-left:8px;font:11px var(--mono);color:var(--muted)}
 .intent{display:inline-flex;align-items:center;gap:8px;color:var(--ink);white-space:nowrap}
 .thb{background:transparent;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){[role="tabpanel"]:not([hidden]){animation:rise .32s ease}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
@@ -287,8 +287,7 @@ tbody tr:first-child .rk{color:var(--chip);font-weight:600}
 .pg-bl{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .pg-bl b{font:600 13px var(--mono);color:var(--ink)}
 .pg-reply{border:1px solid var(--rule);border-radius:999px;padding:12px 18px;color:var(--muted);background:var(--card)}
-.pg-cta{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(9,9,11,.06)}
-.pg-cta h2{font:500 30px/1.15 var(--serif);color:var(--ink);margin:0}
+.cpy{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.cpy code{flex:1;font:12.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere;user-select:all}
 .pg-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ofill);color:#fff;border-radius:999px;padding:14px 26px;font:600 16px var(--sans);text-decoration:none}
 .pg-btn:hover{filter:brightness(1.08)}
 .pg-btn-sm{padding:9px 18px;font-size:14px}
@@ -361,7 +360,6 @@ var thmManual=false;(function(){var r=document.documentElement,m=window.matchMed
 /*==== REPORT DATA START: replace everything between START and END, and nothing else ====*/
 // How each field is filled (all values come from MoltMentions tool results, never typed from memory):
 // BRAND  {name, domain, topic (the market in a word or two, e.g. 'streaming'), rivalNoun (e.g. 'services')}
-// CONN   {server: the connector's display name exactly as the client shows it, domain: the brand's website as the tools take it}. The prompt panel uses it to load a prompt's answers.
 // OWN    the key of the audited brand inside ORDER and BR. Leave it as '*'.
 // ORDER  the own key first, then one letter A to Z per rival, e.g. '*DHM'
 // BR     key -> [display name, domain, optional list of exact rival hosts] for the own brand and every rival. Add the list only when the brand's domain is shared with other things (apple.com), otherwise the domain and its subdomains count.
@@ -372,7 +370,7 @@ var thmManual=false;(function(){var r=document.documentElement,m=window.matchMed
 // PERS   personas: [name, who they are, what they compare]
 // P      one object per prompt: {i: id, t: text, k: topic index, n: intent, s: persona index, v: visibility %, p: avg position or null,
 //        m: mentions, a: all mentions, c: citations, sv: share of voice %, e: one {v: 1 or 0, p: position or null, n: letters of rivals named} per engine, in ENG order}
-// ANS    leave as {}. The prompt panel loads a prompt's answers itself, through CONN, when it is opened.
+// ANS    the first 400 or so characters of each answer, for the prompt panel: {promptId: {engineKey: 'text'}}, one entry per answer. The panel also shows a prompt the reader can copy to get the full answer. Leave as {} when there are none.
 // DOM    cited domains: [domain, type ('o' own, 'e' earned, 'x' other), retrievals, retrieved in %, citation rate, brands mentioned]
 // URLS   cited pages: [title, url, domain, retrievals, brands mentioned, type]
 // TOTALS {domains, urls}: how many exist in all, when DOM and URLS hold only the top rows
@@ -384,7 +382,6 @@ var thmManual=false;(function(){var r=document.documentElement,m=window.matchMed
 // DATE   the audit date as text
 // STATE  'building' while the run is still going (every results page is locked and says the results arrive after the run), 'failed' when the run failed, otherwise ''. Set it when you publish the page before the run ends, and set it back to '' in the same edit that fills in the results.
 // APP    the app address of this environment, exactly as the design guide gives it (for example https://app.thrivestack.ai). The playground links go to APP + '/moltmentions/assistant-playground'. Empty or not a thrivestack.ai address: the production address is used.
-var CONN={server:'',domain:''};
 var BRAND={name:'',domain:'',topic:'',rivalNoun:'brands'};
 var OWN='*';
 var ORDER='';
@@ -409,6 +406,7 @@ var STATE='';
 var APP='';
 /*==== REPORT DATA END ====*/
 /*==== INTAKE: every value from the data block is made safe before anything is drawn ====*/
+var ANS;
 var STATE;
 var APP;
 (function(){
@@ -420,7 +418,6 @@ var APP;
       lt=function(v){return st(v).replace(/[^A-Za-z]/g,'')},
       web=function(u){return /^https?:\/\//i.test(st(u))?st(u):''};
   BRAND={name:cl(BRAND.name),domain:cd(BRAND.domain),topic:cl(BRAND.topic).replace(/[^A-Za-z0-9 \-]/g,''),rivalNoun:cl(BRAND.rivalNoun)};
-  CONN={server:st(CONN.server),domain:cd(CONN.domain)};
   OWN=/^[A-Z*]$/.test(st(OWN))?st(OWN):'*';
   var order='',br={};
   st(ORDER).split('').forEach(function(ch){
@@ -445,7 +442,7 @@ var APP;
   KIT={about:st(KIT.about),industry:st(KIT.industry),model:st(KIT.model),hq:st(KIT.hq),market:st(KIT.market),language:st(KIT.language),buyers:(KIT.buyers||[]).map(st)};
   MORE=MORE.map(function(m){return[st(m[0]),st(m[1])]});
   DATE=cl(DATE);
-  ANS={};
+  var A2={};for(var ia in ANS){var oa=ANS[ia];if(!oa||typeof oa!=='object'||!/^[A-Za-z0-9-]{1,64}$/.test(ia))continue;A2[ia]={};for(var ka in oa)A2[ia][cd(ka)]=st(oa[ka]).slice(0,800)}ANS=A2;
   var lg2={};
   for(var k in LOGOS)if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(st(LOGOS[k])))lg2[cd(k)]=LOGOS[k];
   LOGOS=lg2;
@@ -489,7 +486,7 @@ var ranked=ORDER.split('').sort(function(a,b){return CS[b].ans-CS[a].ans});
 var tint=function(v,a){return ' style="background:color-mix(in srgb,var(--'+tier(v)[1]+') '+a+'%,transparent)"'};
 function glance(){var N=P.length,E=ENG.length,A=N*E;function tally(f){var c={};P.forEach(function(p){var k=f(p);c[k]=(c[k]||0)+1});return c}function list(title,c,lab){var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}),mx=Math.max.apply(null,ks.map(function(k){return c[k]}));var h='<div class="gl-col"><div class="kick">'+title+'</div>';ks.forEach(function(k){var v=c[k];h+='<div class="gl-item"><div class="gl-r"><span>'+esc(lab(k))+'</span><b>'+v+' · '+Math.round(v/N*100)+'%</b></div><div class="trk"><i style="width:'+(v/mx*100)+'%"></i></div></div>'});return h+'</div>'}var BRN=brn;var ic=tally(function(p){return p.n}),pc=Math.round((ic.Commercial||0)/(N||1)*100),pi=Math.round((ic.Informational||0)/(N||1)*100);var nameOwn=P.filter(function(p){return RXO&&RXO.test(p.t)}).length;return '<details class="glance"><summary><span class="gl-sum"><span class="kick">The panel at a glance</span><b>'+N+' prompts</b></span><span class="gl-meta">'+E+' engines · 1 run per prompt · '+A+' answers</span><span class="gl-chev" aria-hidden="true"></span></summary><div class="gl-body"><div class="gl-grid">'+list('By intent',ic,function(k){return k})+list('By topic',tally(function(p){return p.k}),function(k){return TOP[k][0]})+list('By buyer',tally(function(p){return p.s}),function(k){return PERS[k][0]})+list('By branding',tally(BRN),function(k){return k})+'</div><p class="cov-p"><b>How the panel was built.</b> '+N+' prompts, each asked once to each of '+E+' engines, give '+A+' answers. The prompts span '+TOP.length+' topics and '+PERS.length+' buyer personas, and each one is tagged by intent. '+(nameOwn?nameOwn+' prompts name '+BRAND.name+'.':'No prompt names '+BRAND.name+', so AI has to bring the brand up on its own.')+'</p><p class="cov-p"><b>Why this mix?</b> Commercial prompts make up '+pc+'% and informational prompts '+pi+'%. Commercial prompts decide the shortlist, so they weigh most when the score is read.</p></div></details>'}
 function cover(){var comp=ORDER.split('').filter(function(l){return l!==OWN&&BR[l]}).length,done=[['Built Brand kit','Brand name, domain, '+comp+' competitors and '+PERS.length+' buyer personas set up.'],['Created Topics &amp; Prompt Panel',P.length+' buyer prompts written across '+TOP.length+' topics.'],['Ran Prompt Panel and got answers','Each prompt asked on '+ENG.length+' engines, '+OV.r+' answers read.'],['AI Visibility scorecard',esc(BRAND.name)+' visibility, position and share of voice scored.']],todo=['Get recommendations to fix citation gaps: Owned, Earned, Paid','Audit pages for AI citations','Attribute traffic and revenue to citations'];return '<section class="cover dot-grid"><p class="eyebrow">AI visibility audit · '+esc(BRAND.domain)+' · '+DATE+'</p><h1 class="cov-h">AI Visibility Metrics</h1><p class="cov-p">We tested how '+esc(BRAND.name)+' appears when people ask AI engines about '+esc(BRAND.topic)+'. Each prompt was run on '+numw(ENG.length)+' engines, and every answer was read for whether it names '+esc(BRAND.name)+', where it ranks '+esc(BRAND.name)+', which rival '+esc(BRAND.rivalNoun)+' it names and which pages it cites.'+(RUN.minutes?' The run succeeded in '+RUN.minutes+' minutes.':'')+'</p><div class="stp-wrap"><div class="stp-h"><span class="kick">Workflow</span><span class="hint">4 of 7 steps done</span></div><ol class="stp">'+done.map(function(s,i){return '<li class="st done'+(i===3?' edge-todo':'')+'"><span class="st-dot" aria-hidden="true">✓</span><span class="st-t">'+s[0]+'</span><span class="st-d">'+s[1]+'</span><span class="sr">Done</span></li>'}).join('')+todo.map(function(s,i){return '<li class="st todo"><span class="st-dot" aria-hidden="true">'+(i+5)+'</span><span class="st-t">'+s+'</span><span class="sr">Not done</span></li>'}).join('')+'</ol><div class="stp-act"><span class="st-tip act-tip">↻ Schedule these daily or weekly</span><a class="st-cta act-cta" href="#playground" data-goto="playground">Try these in the playground →</a></div></div></section>'}
-function topicMap(){var cols=ORDER.split(''),wins=0,rows='';TOP.forEach(function(t,i){var rs=P.filter(function(p){return p.k===i}),resp=rs.length*ENG.length,sh={};cols.forEach(function(l){var c=0;rs.forEach(function(p){p.e.forEach(function(x){if(l===OWN?x.v:x.n.indexOf(l)>=0)c++})});sh[l]=c/resp*100});var lead=cols.slice().sort(function(a,b){return sh[b]-sh[a]})[0];if(lead===OWN)wins++;rows+='<tr><td style="color:var(--ink)">'+esc(t[0])+'</td>';cols.forEach(function(l){var tr=tier(sh[l]),k=tr[1]==='good'?'good':tr[1]==='mid'?'mid':'bad';rows+='<td class="c" style="background:color-mix(in srgb,var(--'+k+') '+(l===lead?46:20)+'%,transparent)"><b>'+pct(sh[l])+'</b>'+(l===lead?' ★':'')+'</td>'});rows+='<td>'+bn(lead)+'</td><td>'+(lead===OWN?'<span class="tag good">Win</span>':'<span class="tag bad">Lose</span>')+'</td></tr>'});var h='<section class="card"><div class="ch"><h3>Who wins each topic</h3><span class="hint">Share of answers naming each brand, by topic. ★ marks the leader.</span></div><p class="note">'+esc(BRAND.name)+' leads '+wins+' of '+TOP.length+' topics. Shares are counted from the prompts in each topic, three answers per prompt.</p><div class="scroll"><table class="heat"><thead><tr><th>Topic</th>';cols.forEach(function(l){h+='<th class="c">'+bn(l)+'</th>'});return h+'<th>Leader</th><th>'+esc(BRAND.name)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'}
+function topicMap(){var cols=ORDER.split(''),wins=0,rows='';TOP.forEach(function(t,i){var rs=P.filter(function(p){return p.k===i}),resp=rs.length*ENG.length,sh={};cols.forEach(function(l){var c=0;rs.forEach(function(p){p.e.forEach(function(x){if(l===OWN?x.v:x.n.indexOf(l)>=0)c++})});sh[l]=c/resp*100});var lead=cols.slice().sort(function(a,b){return sh[b]-sh[a]})[0];if(lead===OWN)wins++;rows+='<tr><td style="color:var(--ink)">'+esc(t[0])+'</td>';cols.forEach(function(l){var tr=tier(sh[l]),k=tr[1]==='good'?'good':tr[1]==='mid'?'mid':'bad';rows+='<td class="c" style="background:color-mix(in srgb,var(--'+k+') '+(l===lead?46:20)+'%,transparent)"><b>'+pct(sh[l])+'</b>'+(l===lead?' ★':'')+'</td>'});rows+='<td>'+bn(lead)+'</td><td>'+(lead===OWN?'<span class="tag good">Win</span>':'<span class="tag bad">Lose</span>')+'</td></tr>'});var h='<section class="card"><div class="ch"><h3>Who wins each topic</h3><span class="hint">Share of answers naming each brand, by topic. ★ marks the leader.</span></div><p class="note">'+esc(BRAND.name)+' leads '+wins+' of '+TOP.length+' topics. Shares are counted from the prompts in each topic, '+(ENG.length===1?'one answer':numw(ENG.length)+' answers')+' per prompt.</p><div class="scroll"><table class="heat"><thead><tr><th>Topic</th>';cols.forEach(function(l){h+='<th class="c">'+bn(l)+'</th>'});return h+'<th>Leader</th><th>'+esc(BRAND.name)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'}
 function bar(own,name,v,txt,sub,w){return '<div class="bar-row'+(own?' own':'')+'"><span class="nm">'+name+'</span><span class="trk"><i style="width:'+w+'%"></i></span><span class="v">'+txt+'</span>'+(sub?'<span class="rs">'+sub+'</span>':'')+'</div>'}
 
 function overview(){
@@ -501,7 +498,7 @@ function overview(){
  h+='<div class="mgrid"><div class="mt"><span class="kick">Average position</span><b>'+f1(OV.p)+'</b><span class="mtd">Lower is better. 1 means named first.</span></div>';
  h+='<div class="mt"><span class="kick">Share of voice</span><b>'+pct(OV.m/(OV.a||1)*100)+'</b><span class="mtd">'+OV.m+' of '+OV.a.toLocaleString('en-US')+' brand mentions are yours.</span></div>';
  h+='<div class="mt"><span class="kick">Citations</span><b>'+OV.c+'</b><span class="mtd">Answers that cited your own site.</span></div>';
- h+='<div class="mt"><span class="kick">Responses</span><b>'+OV.r+'</b><span class="mtd">'+OV.np+' prompts on 3 engines. '+named+' name you.</span></div></div></div>';
+ h+='<div class="mt"><span class="kick">Responses</span><b>'+OV.r+'</b><span class="mtd">'+OV.np+' prompts on '+ENG.length+(ENG.length===1?' engine. ':' engines. ')+named+' name you.</span></div></div></div>';
  h+='<p class="note">Mentioned means an engine named '+esc(BRAND.name)+' in its answer. Cited means an answer listed a '+esc(BRAND.domain)+' page as a source. The two are counted apart: '+esc(BRAND.name)+' is mentioned in '+named+' answers and cited in '+OV.c+'.</p></section>';
  h+='<div class="grid2"><section class="card"><div class="ch"><h3>Share of AI engines</h3><span class="hint">Visibility by engine</span></div><div class="bars">';
  es.forEach(function(e,i){h+=bar(i===0,cell(e.d,e.n),e.v,pct(e.v),'Position '+f1(e.p)+' · '+e.c+' citations · '+e.r+' responses · '+e.m+' mentions of you',e.v)});
@@ -553,7 +550,8 @@ function prompts(){
  $('#pq').oninput=function(){ST.q=this.value.toLowerCase();ST.pg=0;renderPT()};
  renderPT();
 }
-function mentionsCell(p){var b=brandsOf(p);if(!b.length)return '<span class="nm0">None named</span>';var s='<span class="stk">'+b.slice(0,2).map(function(l){return bn(l)+' '}).join('');if(b.length>2)s+='<small>+'+(b.length-2)+'</small>';return s+'</span>'}
+var mlg=function(l){var d=BR[l][1],n=esc(BR[l][0]);return LOGOS[d]?'<img class="logo" src="'+LOGOS[d]+'" alt="'+n+'" title="'+n+'" width="18" height="18">':'<span class="cell">'+n+'</span>'};
+function mentionsCell(p){var b=brandsOf(p);if(!b.length)return '<span class="nm0">None named</span>';var s='<span class="stk">'+b.slice(0,2).map(function(l){return mlg(l)}).join('');if(b.length>2)s+='<small>+'+(b.length-2)+'</small>';return s+'</span>'}
 function renderPT(){
  var list=sortedPrompts().filter(function(p){return (ST.topic<0||p.k===ST.topic)&&(!ST.q||p.t.toLowerCase().indexOf(ST.q)>=0)});
  if(!ST.asc)list.reverse();
@@ -584,12 +582,10 @@ function drawDr(){
  var h='<div class="dr-cols"><div class="dr-main"><div class="bubble" id="dtitle">'+esc(p.t)+'</div><div class="seg etabs" role="group" aria-label="Engine">';
  ENG.forEach(function(x,i){h+='<button type="button" data-e="'+i+'" aria-pressed="'+(i===DR.eng?'true':'false')+'">'+lg(x.d)+esc(x.n)+'</button>'});
  h+='</div><div class="ahead">'+cell(en.d,en.n)+'<span class="tag '+(e.v?'good':'bad')+'">'+(e.v?'Named '+BRAND.name+', position '+e.p:(e.n?'Did not name '+BRAND.name:'Named no '+BRAND.topic+' brand'))+'</span></div>';
- var A=ANS[p.i],an=null,st=A===undefined?(loadAnswers(p),ANS[p.i]==='loading'?'loading':'none'):A==='loading'?'loading':A==='err'?'err':'ok';
- if(st==='ok'){for(var ai=0;ai<A.length;ai++)if(A[ai].engine===en.k){an={s:A[ai].answer_text||'',c:(A[ai].citations||[]).map(function(c){return[c.title||'',c.uri||'']}).filter(function(c){return /^https:\/\//.test(c[1])})};break}}
- if(an)h+='<div class="sh">What it answered</div><div class="amd">'+md(an.s)+'</div>';
- else if(st==='loading')h+='<div class="skel"><i></i><i></i><i></i></div><p class="hint">Loading the answer…</p>';
- else if(st==='err')h+='<p class="note">This answer could not be loaded. Close the panel and open it again.</p>';
- else h+='<p class="note">This answer is not available in this view.</p>';
+ var ex=(ANS[p.i]||{})[en.k];
+ if(ex)h+='<div class="sh">What it answered (excerpt)</div><div class="amd">'+md(ex)+'</div>';
+ else h+='<p class="note">No excerpt was saved for this answer.</p>';
+ if(p.i){var cp='Use MoltMentions to show me the full '+en.n+' answer, with the pages it cited, for the prompt with id '+p.i+' on '+BRAND.domain+'.';h+='<div class="sh">Read the full answer</div><p class="hint">Copy this and paste it into your AI assistant.</p><div class="cpy"><code>'+esc(cp)+'</code><button type="button" class="pill" data-copy="'+esc(cp)+'">Copy</button></div>'}
  var shown=p.v>0;
  h+='<div class="mstrip"><div><span>Visibility</span><b>'+Math.round(p.v)+'%</b></div><div><span>Position</span><b>'+(p.p==null?'Not named':f1(p.p))+'</b></div><div><span>Mentions</span><b>'+p.m+' of '+p.a+'</b></div><div><span>Citations</span><b>'+p.c+'</b></div><div><span>Share of voice</span><b>'+f1(p.sv)+'%</b></div></div>';
  h+='<div class="lgrid"><div><span>Topic</span><b>'+esc(TOP[p.k][0])+'</b></div><div><span>Intent</span><b>'+p.n+'</b></div><div><span>Branding</span><b>'+brn(p)+'</b></div><div><span>Persona</span><b>'+esc(PERS[p.s][0])+'</b></div></div>';
@@ -598,10 +594,7 @@ function drawDr(){
  var bl=(e.v?[OWN]:[]).concat(e.n.split('').filter(Boolean));
  if(!bl.length)h+='<li><span class="bn nm0">None named</span></li>';
  bl.forEach(function(l){h+='<li'+(l===OWN?' class="own"':'')+'>'+(LOGOS[BR[l][1]]?lg(BR[l][1]):'')+'<span class="bn">'+esc(BR[l][0])+'</span>'+(l===OWN?'<span class="tag own">You</span>':'')+'</li>'});
- h+='</ul><div class="sh">Sources it listed</div>';
- if(an){var own=0,rows='';an.c.forEach(function(c){var u=c[1],hn=(u.split('/')[2]||'').replace(/^www\./,''),isOwn=ownHost(hn),riv=rivHost(hn);if(isOwn)own++;rows+='<li'+(isOwn?' class="own"':'')+'><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(c[0]||hn)+'</a><span class="uri">'+esc(hn)+'</span>'+(isOwn?'<span class="tag own">Your site</span>':(riv?'<span class="tag">Rival</span>':''))+'</li>'});
-  h+='<p class="hint">'+an.c.length+' pages listed'+(own?', '+own+' from your site.':', none from your site.')+'</p><ul class="bl srcl">'+rows+'</ul>'}
- else h+='<p class="hint">Not captured in this view.</p>';
+ h+='</ul>';
  h+='</div></div>';
  $('#dbody').innerHTML=h;
  document.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){DR.eng=+b.getAttribute('data-e');drawDr()}});
@@ -640,7 +633,7 @@ function playground(){var N=esc(BRAND.name),D=esc(BRAND.domain),es=ENG.slice().s
  var S=[{n:'Answers',q:'Is '+BRAND.name+' named when people ask about '+BRAND.topic+'?',a:BRAND.name+' is named in '+pct(OV.v)+' of '+OV.r+' answers.'+(es.length>1?' '+es[0].n+' names it most. '+es[es.length-1].n+' names it least.':''),m:1},{n:'Audits',q:'Which AI-readiness fixes would help '+BRAND.domain+' get cited more?',a:'Run the page audit to get AI-readiness scores and FACT and POEM fix recommendations for each page on the '+BRAND.name+' domain.'},{n:'Actions',q:'What should the team fix first this month?',a:'MoltMentions turns the latest audit into a ranked action list, so the team starts with the gaps that cost the most visibility.'},{n:'Articles',q:'Draft a short brief on why AI answers pick one '+BRAND.topic+' brand over another.',a:'Claude drafts the brief from the audit answers and the pages each engine cited. Review it before anything is published.'},{n:'Attribution',q:'How much traffic and revenue came from AI answers this month?',a:'Attribution links visits and revenue back to AI answers, so the CMO sees what AI visibility is worth in money.'},{n:'Automation',q:'Run this audit every week and tell me what changed.',a:'The same prompt set runs on a schedule, and each run is compared with the last one, so changes show up without a manual check.'}];
  function cards(){return '<div class="pg-cards">'+[['Visibility',pct(OV.v),'Share of answers naming '+N],['Average position',f1(OV.p),'1 means named first'],['Citations',String(OV.c),'Answers that cited '+D]].map(function(c){return '<div class="pg-card"><span class="kick">'+c[0]+'</span><b>'+c[1]+'</b><span class="hint">'+c[2]+'</span></div>'}).join('')+'</div><div class="pg-chart"><span class="kick">Visibility by engine</span>'+es.map(function(e){return '<div><div class="pg-bl">'+cell(e.d,e.n)+'<b>'+pct(e.v)+'</b></div><div class="trk"><i style="width:'+e.v+'%"></i></div></div>'}).join('')+'</div>'}
  function render(i){var s=S[i];document.querySelectorAll('.pg-step').forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});$('#pg-body').innerHTML='<div class="pg-bubble">'+esc(s.q)+'</div><p class="pg-tool">✓ Used MoltMentions</p><p class="pg-ans">'+esc(s.a)+'</p>'+(s.m?cards():'')+'<div class="pg-reply">Ask about AI visibility…</div>'}
- $('#playground').innerHTML='<section class="cover dot-grid pg-hero"><p class="eyebrow">How to use MoltMentions to improve brand visibility?</p><h1 class="cov-h">Connect it to your AI assistant:<br>See it. Fix it. Prove it. Automate it.</h1><a class="pg-btn pg-btn-sm" href="'+URL+'" target="_blank" rel="noopener noreferrer">Try the playground →</a><div class="pg-steps">'+S.map(function(s,j){return '<button type="button" class="pg-step" aria-pressed="false">'+(j+1)+' '+s.n+'</button>'}).join('')+'</div></section><div class="pg-win"><div class="pg-chrome"><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-url">claude.ai/new</span></div><div class="pg-body" id="pg-body"></div></div><section class="pg-cta"><h2>Check the entire Prompt Library</h2><p class="hint">Open the Prompt Library Playground to see the prompts MoltMentions runs and try them on your own brand.</p><a class="pg-btn" href="'+URL+'" target="_blank" rel="noopener noreferrer">Open Prompt Library Playground →</a></section>';
+ $('#playground').innerHTML='<section class="cover dot-grid pg-hero"><p class="eyebrow">How to use MoltMentions to improve brand visibility?</p><h1 class="cov-h">Connect it to your AI assistant:<br>See it. Fix it. Prove it. Automate it.</h1><a class="pg-btn pg-btn-sm" href="'+URL+'" target="_blank" rel="noopener noreferrer">Try the playground →</a><div class="pg-steps">'+S.map(function(s,j){return '<button type="button" class="pg-step" aria-pressed="false">'+(j+1)+' '+s.n+'</button>'}).join('')+'</div></section><div class="pg-win"><div class="pg-chrome"><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-url">claude.ai/new</span></div><div class="pg-body" id="pg-body"></div></div>';
  document.querySelectorAll('.pg-step').forEach(function(b,j){b.onclick=function(){render(j)}});render(0)}
 function kit(){
  var h='<div><h1>Brand kit</h1><p class="hint">Everything the prompts were written from. Ask Claude to change any of it; later steps are priced again before they rerun.</p></div>';
@@ -672,22 +665,7 @@ if(!P.length)document.querySelectorAll('#brandkit section.kit').forEach(function
 document.querySelectorAll('img.logo').forEach(function(i){i.onerror=function(){i.remove()}});
 document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.classList&&i.classList.contains('logo'))i.remove()},true);
 
-/*==== PROMPT ANSWERS: the prompt panel asks the connector for one prompt's answers when it is opened ====*/
-var _mcp=null;
-function call(tool,args,opts){
-  return (_mcp||(_mcp=(window.claude&&window.claude.use?window.claude.use('mcp'):Promise.resolve(null)).then(function(m){if(!m)throw{code:'no_mcp'};return m})))
-    .then(function(m){return m.callTool(CONN.server,tool,args,opts||{cache:false})})
-    .then(function(r){return r&&r.payload});
-}
-function loadAnswers(p){
-  if(!p.i||ANS[p.i]||!CONN.server||!CONN.domain)return;
-  ANS[p.i]='loading';
-  call('get_prompt_answers',{domain:CONN.domain,id:p.i,limit:20},{cache:{staleTime:36e5,gcTime:36e5}}).then(function(r){
-    var d=r&&r.data;ANS[p.i]=Array.isArray(d)?d:'err';
-  }).catch(function(){ANS[p.i]='err'}).then(function(){
-    if(!$('#drawer').hidden&&DR.list[DR.idx]===p)drawDr();
-  });
-}
+/*==== PROMPT ANSWERS: markdown for the saved excerpts, and the copy button ====*/
 function md(t){
   var L=esc(String(t||'').replace(/<visual_element[^>]*>/g,'')).split('\n'),out=[],list=null,tb=[];
   function il(s){
@@ -723,6 +701,7 @@ tabs.forEach(function(t,i){t.onclick=function(){show(t.getAttribute('aria-contro
 show('overview');
 document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();var id=g.getAttribute('data-goto');show(id);var t=document.getElementById('t-'+id);if(t)t.focus();window.scrollTo(0,0)});
 $('#navtog').onclick=function(){var b=this,c=document.body.getAttribute('data-nav')==='collapsed';document.body.setAttribute('data-nav',c?'open':'collapsed');b.setAttribute('aria-expanded',String(c));b.setAttribute('aria-label',c?'Collapse menu':'Expand menu');b.textContent=c?'‹':'›'};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}).then(done)});
 $('#dclose').onclick=closeDr;$('#dbg').onclick=closeDr;
 $('#dprev').onclick=function(){if(DR.idx>0){DR.idx--;DR.eng=0;drawDr()}};
 $('#dnext').onclick=function(){if(DR.idx<DR.list.length-1){DR.idx++;DR.eng=0;drawDr()}};

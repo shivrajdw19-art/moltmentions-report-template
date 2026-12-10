@@ -7,3 +7,5 @@ between `REPORT DATA START` and `REPORT DATA END`, then publishes the file.
 It is copied here from the MoltMentions server repo; do not edit it by hand.
 
 The playground links come from the page's `APP` data line, which Claude fills from the design guide.
+
+The prompt panel reads excerpts of each answer from the page's `ANS` data line, so the page needs no connector.
