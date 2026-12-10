@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="moltmentions-template" content="12">
+<meta name="moltmentions-template" content="14">
 <title>BRAND AI Visibility Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -288,6 +288,41 @@ tbody tr:first-child .rk{color:var(--chip);font-weight:600}
 .pg-bl b{font:600 13px var(--mono);color:var(--ink)}
 .pg-reply{border:1px solid var(--rule);border-radius:999px;padding:12px 18px;color:var(--muted);background:var(--card)}
 .cpy{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.cpy code{flex:1;font:12.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.sg-wrap{border-top:1px solid var(--rule);padding-top:16px;margin-top:4px;display:flex;flex-direction:column;gap:10px}
+.sgm{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);gap:16px;align-items:center}
+.sg-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sg{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sg-h{display:flex;align-items:center;gap:8px}.sg-h b{color:var(--ink);font-size:13.5px}
+.sg-n{width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font:700 11px var(--mono);flex:none}
+.sg-c{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.sg-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}.sg-kv span{color:var(--muted)}.sg-kv b{color:var(--ink);font-weight:600;text-align:right}
+.sg-hub{display:flex;align-items:center;justify-content:center;gap:8px}
+.sg-core{width:150px;height:150px;border-radius:50%;background:var(--osoft);border:2px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;flex:none}
+.sg-core .logo{width:30px;height:30px;margin:0}.sg-core b{font:500 19px var(--serif);color:var(--ink)}.sg-core span{font:11px/1.35 var(--mono);color:var(--muted)}
+.sg-ar{font-size:22px;color:var(--orange);line-height:1}
+.sg-icons{display:flex;gap:6px;flex-wrap:wrap}.sg-icons .pi{margin:0;width:30px;height:30px;border-radius:9px}
+.sg-big{display:flex;align-items:baseline;gap:8px}.sg-big b{font:500 28px/1 var(--serif);color:var(--ink)}.sg-big span{font-size:12.5px;color:var(--body)}
+.sg .chips{gap:6px}.sg .chip{font-size:12px;padding:3px 10px}
+@media (max-width:900px){.sgm{grid-template-columns:1fr}.sg-hub{flex-direction:column}.sg-ar{transform:rotate(90deg)}}
+.sgm{padding:20px;border-radius:18px;border:1px solid var(--rule);background:radial-gradient(55% 70% at 50% 50%,var(--osoft),transparent 70%),var(--soft);grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr)}
+.sg{--acc:var(--orange);position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 55%);border:1px solid var(--rule);border-left:3px solid var(--acc);box-shadow:0 2px 10px rgba(9,9,11,.06)}
+.sg.out{--acc:var(--good);padding-left:24px}
+.sg:not(.out){padding-right:24px}
+.sg-num{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 12px var(--mono);display:grid;place-items:center;box-shadow:0 0 0 3px var(--soft)}
+.sg:not(.out) .sg-num{right:-13px}
+.sg.out .sg-num{left:-13px}
+.sg:not(.out){border-left:1px solid var(--rule);border-right:3px solid var(--acc);background:linear-gradient(225deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 55%)}
+.sg-i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.sg-tt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sg-st{font:600 10.5px var(--mono);color:var(--good)}
+.sg-big b{color:var(--acc)}
+.sg-core{width:176px;height:176px;gap:6px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--orange) 30%,var(--card)),color-mix(in srgb,var(--orange) 8%,var(--card)) 70%);box-shadow:0 0 0 10px var(--osoft),0 0 0 22px color-mix(in srgb,var(--orange) 5%,transparent),0 14px 36px color-mix(in srgb,var(--orange) 30%,transparent)}
+.sg-core .logo{width:34px;height:34px}.sg-core b{font-size:21px}
+.sg-core .sg-pill{display:inline-block;padding:2px 10px;border-radius:999px;font:600 11px/1.5 var(--mono);background:var(--card);color:var(--chip);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent)}
+.sg-core .sg-pill.out{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.sg-flow{width:30px;height:3px;flex:none;border-radius:3px;background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 12px);background-size:24px 3px}
+.sg-flow.out{background-image:repeating-linear-gradient(90deg,var(--good) 0 6px,transparent 6px 12px)}
+@media (max-width:900px){.sgm{grid-template-columns:1fr}.sg-flow{transform:rotate(90deg);margin:12px 0}}
 .pg-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ofill);color:#fff;border-radius:999px;padding:14px 26px;font:600 16px var(--sans);text-decoration:none}
 .pg-btn:hover{filter:brightness(1.08)}
 .pg-btn-sm{padding:9px 18px;font-size:14px}
@@ -370,7 +405,7 @@ var thmManual=false;(function(){var r=document.documentElement,m=window.matchMed
 // PERS   personas: [name, who they are, what they compare]
 // P      one object per prompt: {i: id, t: text, k: topic index, n: intent, s: persona index, v: visibility %, p: avg position or null,
 //        m: mentions, a: all mentions, c: citations, sv: share of voice %, e: one {v: 1 or 0, p: position or null, n: letters of rivals named} per engine, in ENG order}
-// ANS    the first 400 or so characters of each answer, for the prompt panel: {promptId: {engineKey: 'text'}}, one entry per answer. The panel also shows a prompt the reader can copy to get the full answer. Leave as {} when there are none.
+// ANS    the first 1,000 or so characters of each answer, for the prompt panel: {promptId: {engineKey: 'text'}}, one entry per answer. The panel also shows a prompt the reader can copy to get the full answer. Leave as {} when there are none.
 // DOM    cited domains: [domain, type ('o' own, 'e' earned, 'x' other), retrievals, retrieved in %, citation rate, brands mentioned]
 // URLS   cited pages: [title, url, domain, retrievals, brands mentioned, type]
 // TOTALS {domains, urls}: how many exist in all, when DOM and URLS hold only the top rows
@@ -412,7 +447,7 @@ var APP;
 (function(){
   var cl=function(s){return String(s==null?'':s).replace(/&/g,'and').replace(/[<>"]/g,'')},
       cd=function(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9.\-]/g,'')},
-      nu=function(v){if(v==null||v==='')return null;var n=Number(v);return isFinite(n)?n:null},
+      nu=function(v){if(v==null||v==='')return null;var n=Number(typeof v==='string'?v.replace(/[$,\s]/g,''):v);return isFinite(n)?n:null},
       nz=function(v){return nu(v)||0},
       st=function(v){return String(v==null?'':v)},
       lt=function(v){return st(v).replace(/[^A-Za-z]/g,'')},
@@ -442,7 +477,7 @@ var APP;
   KIT={about:st(KIT.about),industry:st(KIT.industry),model:st(KIT.model),hq:st(KIT.hq),market:st(KIT.market),language:st(KIT.language),buyers:(KIT.buyers||[]).map(st)};
   MORE=MORE.map(function(m){return[st(m[0]),st(m[1])]});
   DATE=cl(DATE);
-  var A2={};for(var ia in ANS){var oa=ANS[ia];if(!oa||typeof oa!=='object'||!/^[A-Za-z0-9-]{1,64}$/.test(ia))continue;A2[ia]={};for(var ka in oa)A2[ia][cd(ka)]=st(oa[ka]).slice(0,800)}ANS=A2;
+  var A2={};for(var ia in ANS){var oa=ANS[ia];if(!oa||typeof oa!=='object'||!/^[A-Za-z0-9-]{1,64}$/.test(ia))continue;A2[ia]={};for(var ka in oa)A2[ia][cd(ka)]=st(oa[ka]).slice(0,1200)}ANS=A2;
   var lg2={};
   for(var k in LOGOS)if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(st(LOGOS[k])))lg2[cd(k)]=LOGOS[k];
   LOGOS=lg2;
@@ -635,9 +670,25 @@ function playground(){var N=esc(BRAND.name),D=esc(BRAND.domain),es=ENG.slice().s
  function render(i){var s=S[i];document.querySelectorAll('.pg-step').forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});$('#pg-body').innerHTML='<div class="pg-bubble">'+esc(s.q)+'</div><p class="pg-tool">✓ Used MoltMentions</p><p class="pg-ans">'+esc(s.a)+'</p>'+(s.m?cards():'')+'<div class="pg-reply">Ask about AI visibility…</div>'}
  $('#playground').innerHTML='<section class="cover dot-grid pg-hero"><p class="eyebrow">How to use MoltMentions to improve brand visibility?</p><h1 class="cov-h">Connect it to your AI assistant:<br>See it. Fix it. Prove it. Automate it.</h1><a class="pg-btn pg-btn-sm" href="'+URL+'" target="_blank" rel="noopener noreferrer">Try the playground →</a><div class="pg-steps">'+S.map(function(s,j){return '<button type="button" class="pg-step" aria-pressed="false">'+(j+1)+' '+s.n+'</button>'}).join('')+'</div></section><div class="pg-win"><div class="pg-chrome"><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-url">claude.ai/new</span></div><div class="pg-body" id="pg-body"></div></div>';
  document.querySelectorAll('.pg-step').forEach(function(b,j){b.onclick=function(){render(j)}});render(0)}
+var PI=['<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/>','<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3 19c1-3 3-4.5 5-4.5s4 1.5 5 4.5M11 19c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/>','<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/>','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>','<path d="M7 9h10a4 4 0 0 1 4 4 3 3 0 0 1-5 2l-1-1h-4l-1 1a3 3 0 0 1-5-2 4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/>','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'];function pIcon(i){return '<span class="pi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PI[i%PI.length]+'</svg></span>'}
+function sigMap(){
+ var comp=ORDER.split('').filter(function(l){return l!==OWN&&BR[l]}),com=P.filter(function(p){return /^commercial$/i.test(p.n)}).length;
+ var IC={brand:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',rivals:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',hash:'<path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'},GK=['','brand','globe','rivals','people','hash','chat'];
+ function cost(re){var r=SPEND.rows.filter(function(x){return re.test(x[0])});return r.length?'<span class="sg-c">'+money(r.reduce(function(a,x){return a+x[1]},0))+'</span>':''}
+ function grp(n,t,re,body){return '<div class="sg'+(n>4?' out':'')+'"><span class="sg-num" aria-hidden="true">'+n+'</span><div class="sg-h"><span class="sg-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[GK[n]]+'</svg></span><b>'+t+'</b>'+cost(re)+'</div>'+body+'</div>'}
+ function kv(k,v){return '<div class="sg-kv"><span>'+k+'</span><b>'+v+'</b></div>'}
+ function big(n,w){return '<div class="sg-big"><b>'+n+'</b><span>'+w+'</span></div>'}
+ var L=grp(1,'Brand details',/brand kit|brand details/i,kv('Brand',BR[OWN]?bn(OWN):esc(BRAND.name))+kv('Domain',esc(BRAND.domain))+kv('Industry',esc(KIT.industry))+kv('Business model',esc(KIT.model))+kv('Headquarters',esc(KIT.hq)))
+  +grp(2,'Target market',/target market|market/i,kv('Market',esc(KIT.market))+kv('Language',esc(KIT.language))+kv('Buyer segments',String(KIT.buyers.length)))
+  +grp(3,'Competitors',/competitor/i,'<div class="chips">'+comp.map(function(l){return '<span class="chip sans">'+bn(l)+'</span>'}).join('')+'</div>')
+  +grp(4,'Personas',/persona/i,big(PERS.length,'buyer personas')+'<div class="sg-icons">'+PERS.map(function(p,i){return pIcon(i)}).join('')+'</div>');
+ var R=grp(5,'Topics',/topic/i,big(TOP.length,'topics')+'<div class="chips">'+TOP.map(function(t){return '<span class="chip sans">'+esc(t[0])+'</span>'}).join('')+'</div>')
+  +grp(6,'Prompt panel',/prompt/i,big(P.length,'buyer prompts')+kv('Commercial',String(com))+kv('Informational',String(P.length-com)));
+ return '<div class="sg-wrap"><h3>What the brand kit was built from</h3><p class="hint">Four groups of signals went in: brand details, target market, competitors and buyer personas. The kit turned them into '+TOP.length+' topics, then '+P.length+' prompts.'+(SPEND.rows.length?' Each step shows what it cost.':'')+'</p><div class="sgm"><div class="sg-col"><span class="kick">Signals in</span>'+L+'</div><div class="sg-hub"><span class="sg-flow" aria-hidden="true"></span><div class="sg-core">'+lg(BRAND.domain)+'<b>Brand kit</b><span class="sg-pill">'+(8+comp.length+PERS.length)+' signals in</span><span class="sg-pill out">'+P.length+' prompts out</span></div><span class="sg-flow out" aria-hidden="true"></span></div><div class="sg-col"><span class="kick">Built from them</span>'+R+'</div></div></div>';
+}
 function kit(){
  var h='<div><h1>Brand kit</h1><p class="hint">Everything the prompts were written from. Ask Claude to change any of it; later steps are priced again before they rerun.</p></div>';
- h+='<section class="kit"><h3>Details</h3><p style="color:var(--ink)">'+esc(KIT.about)+'</p><div class="lgrid"><div><span>Industry</span><b>'+esc(KIT.industry)+'</b></div><div><span>Business model</span><b>'+esc(KIT.model)+'</b></div><div><span>Headquarters</span><b>'+esc(KIT.hq)+'</b></div></div></section>';
+ h+='<section class="kit"><h3>Details</h3><p style="color:var(--ink)">'+esc(KIT.about)+'</p><div class="lgrid"><div><span>Industry</span><b>'+esc(KIT.industry)+'</b></div><div><span>Business model</span><b>'+esc(KIT.model)+'</b></div><div><span>Headquarters</span><b>'+esc(KIT.hq)+'</b></div></div>'+sigMap()+'</section>';
  h+='<section class="kit"><h3>Market and language</h3><div class="chips"><span class="chip on">'+esc(KIT.market)+'</span><span class="tag own">'+esc(KIT.language)+'</span></div><span class="kick">Who buys</span><div class="chips">'+KIT.buyers.map(function(s){return '<span class="chip sans">'+esc(s)+'</span>'}).join('')+'</div></section>';
  h+='<section class="kit"><h3>Competitors</h3><div class="chips">'+ORDER.split('').filter(function(l){return l!==OWN}).map(function(l){return '<span class="chip sans">'+bn(l)+' <span class="hint">&nbsp;'+BR[l][1]+'</span></span>'}).join('')+'</div></section>';
  h+='<section class="kit"><h3>Personas</h3><div class="grid2">'+PERS.map(function(p){return '<div class="card"><h3>'+esc(p[0])+'</h3><span class="hint">'+esc(p[1])+'</span><p>'+esc(p[2])+'</p></div>'}).join('')+'</div></section>';
@@ -661,7 +712,7 @@ $('#ttl-brand').innerHTML=lg(BRAND.domain)+esc(BRAND.name);document.title=BRAND.
 [overview,engines,prompts,competitors,sources,kit,spend,playground].forEach(function(f){f()});
 if(STATE){var bad=STATE==='failed',lk=bad?['The run did not finish','No results were delivered, and answers that were not delivered are refunded. Ask your assistant to run it again.']:['Building your report','The results arrive after the run finishes. This page fills in when your assistant adds them.'];
 ['overview','topics','engines','prompts','competitors','sources'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='<section class="card lockp" role="status"><span class="tag">'+(bad?'Failed':'Locked')+'</span><h3>'+lk[0]+'</h3><p class="note">'+lk[1]+'</p></section>'});
-if(!P.length)document.querySelectorAll('#brandkit section.kit').forEach(function(k){var h=k.querySelector('h3');if(h&&h.textContent==='Prompt library')k.remove()})}
+if(!P.length)document.querySelectorAll('#brandkit .sg-wrap').forEach(function(k){k.remove()});if(!P.length)document.querySelectorAll('#brandkit section.kit').forEach(function(k){var h=k.querySelector('h3');if(h&&h.textContent==='Prompt library')k.remove()})}
 document.querySelectorAll('img.logo').forEach(function(i){i.onerror=function(){i.remove()}});
 document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.classList&&i.classList.contains('logo'))i.remove()},true);
 
